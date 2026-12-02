@@ -1,0 +1,20 @@
+; Engine configuration file.
+config_version=5
+
+[application]
+
+config/name="Playtest Notes Demo"
+run/main_scene="res://demo/demo.tscn"
+config/features=PackedStringArray("4.6", "Mobile")
+
+[autoload]
+
+PlaytestNotes="*res://addons/playtest_notes/playtest_notes.gd"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/playtest_notes/plugin.cfg")
+
+[rendering]
+
+renderer/rendering_method="mobile"

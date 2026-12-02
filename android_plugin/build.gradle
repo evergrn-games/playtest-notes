@@ -1,0 +1,30 @@
+// Playtest Notes speech: an Android plugin for Godot wrapping the Vosk offline speech recogniser.
+// Build:  gradlew -p . assembleRelease   (any Gradle 8.7+ / Android Gradle Plugin 8.6 setup)
+// Output: build/outputs/aar/playtest_notes_speech-release.aar -> copy to addons/playtest_notes/bin/
+// Needs, not in git:
+//   libs/godot-classes.jar  (classes.jar from Godot's godot-lib.template_release.aar)
+//   src/main/assets/playtest-notes-model/  (vosk-model-small-en-us-0.15 from alphacephei.com/vosk/models)
+plugins {
+    id 'com.android.library' version '8.6.1'
+}
+
+android {
+    namespace 'com.evergrn.playtestnotes'
+    compileSdk 35
+    defaultConfig { minSdk 24 }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    androidResources {
+        // Vosk reads the model files straight out of the APK's assets: don't compress them.
+        noCompress += ['mdl', 'fst', 'int', 'conf', 'dubm', 'ie', 'mat', 'stats', 'uuid']
+    }
+}
+
+dependencies {
+    compileOnly files('libs/godot-classes.jar')
+    compileOnly 'com.alphacephei:vosk-android:0.3.47@aar'
+    compileOnly 'net.java.dev.jna:jna:5.13.0@aar'
+    compileOnly 'androidx.annotation:annotation:1.9.1'
+}

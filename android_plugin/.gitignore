@@ -1,0 +1,5 @@
+/build/
+/.gradle/
+/libs/
+/local.properties
+/src/main/assets/playtest-notes-model/
