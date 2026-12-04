@@ -76,6 +76,30 @@ PlaytestNotes.context = func() -> String: return "chapter %d, %s" % [chapter, qu
 Other calls: `PlaytestNotes.toggle()`, `PlaytestNotes.add_note("text")`, signals
 `toggled(on)` and `note_added(line)`. Set `PlaytestNotes.writing = false` in automated tests.
 
+## Turn playtest feedback into code changes
+
+Playtest Notes is designed to help developers, including those learning Godot and working
+with AI coding assistants, turn an observed problem into a specific, testable change:
+
+1. Record what happened, what you expected, and how to reproduce it.
+2. Review the note's scene, position, nearby object, and screenshot reference. Find the
+   relevant scene and scripts in your project.
+3. If using an AI assistant, share the relevant note and code, ask for an explanation of
+   the proposed fix, and review the changes before applying them. Remove private information
+   from notes and screenshots before sharing them.
+4. Replay the same situation to check the result, and add a regression test when practical.
+
+The notes provide context; they do not automatically identify source files or change code.
+This feedback loop is intended to help newer developers understand their changes as they
+continue building their tools and games.
+
+### Maintenance
+
+Maintained by Kevin Davis at EVERGRN Games. The ongoing plan is to improve and maintain
+Playtest Notes and develop additional open-source Godot addons informed by real
+game-development workflows. Bug reports are most useful with the Godot version, platform,
+reproduction steps, and a relevant note or screenshot with private information removed.
+
 ## Demo
 
 Open this folder as a Godot project and run it: walk with WASD, click to look around, press F9.
